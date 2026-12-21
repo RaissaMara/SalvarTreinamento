@@ -1,11 +1,16 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using SalvarTreinamentos.Interfaces;
 
-namespace SalvarTreinamentos.Controllers
+namespace SalvarTreinamentos.Controllers;
+
+[ApiController]
+[Route("api/servicos")]
+public class ServicosController(IServicoService service) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class ServicosController : ControllerBase
+    [HttpGet]
+    public async Task<IActionResult> Listar(CancellationToken ct)
     {
+        var lista = await service.ListarAsync(ct);
+        return Ok(lista.Select(s => new { s.Id, s.Nome, s.Descricao }));
     }
 }
