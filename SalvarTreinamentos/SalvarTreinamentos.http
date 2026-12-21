@@ -1,0 +1,6 @@
+@SalvarTreinamentos_HostAddress = http://localhost:5104
+
+GET {{SalvarTreinamentos_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
